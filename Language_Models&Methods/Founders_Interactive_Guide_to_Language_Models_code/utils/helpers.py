@@ -14,11 +14,18 @@ PROGRESS_FILE = "progress.json"
 # -----------------------------------------------------------------------------
 def inject_custom_css():
     """Inject custom CSS from the style.css file."""
+    # Find style.css relative to this helpers.py file
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    css_path = os.path.join(current_dir, "..", "style.css")
+
+    if not os.path.exists(css_path):
+        css_path = "style.css"
+
     try:
-        with open("style.css") as f:
+        with open(css_path) as f:
             st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
     except FileNotFoundError:
-        st.warning("Custom CSS file not found. Default styles will be applied.")
+        pass  # Silently fallback to default styles without showing a warning banner
 
 # -----------------------------------------------------------------------------
 # Session State Initialization
