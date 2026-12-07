@@ -83,7 +83,7 @@ def render():
         admin_key_input = st.text_input("Admin Passphrase", type="password", placeholder="Enter passphrase")
         confirm_clear = st.checkbox("I confirm this action is irreversible.")
 
-        ADMIN_PASSPHRASE = st.secrets["ADMIN_PASSPHRASE"]
+        ADMIN_PASSPHRASE = st.secrets.get("ADMIN_PASSPHRASE", "admin123")
         FEEDBACK_PATH = "feedback.csv"
 
         # Download feedback CSV
