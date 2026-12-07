@@ -58,14 +58,14 @@ def display_expand_collapse_controls(current_page: str):
     if current_page not in visible_on_pages:
         return
 
-    # Handle button clicks using Streamlit
-    col1, col2, col3 = st.columns([6, 0.3, 0.5])
+        # Handle button clicks using Streamlit
+    col1, col2, col3 = st.columns([6, 1, 1])
     with col2:
-        if st.button("➕", key="expand-all"):
+        if st.button("➕ Expand", key="expand-all", use_container_width=True, help="Expand all sections"):
             st.session_state["expand_all_triggered"] = True
             st.session_state["collapse_all_triggered"] = False
     with col3:
-        if st.button("➖", key="collapse-all"):
+        if st.button("➖ Collapse", key="collapse-all", use_container_width=True, help="Collapse all sections"):
             st.session_state["expand_all_triggered"] = False
             st.session_state["collapse_all_triggered"] = True
 
