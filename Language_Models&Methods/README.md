@@ -32,4 +32,5 @@ Developed a web-based educational resource to bridge the knowledge gap for start
 -----------------------------------------------------------------------------
 Project Link:
 -----------------------------------------------------------------------------
-**URL:** https://large-language-models-guide.streamlit.app
+**URL:** https://founders-interactive-guide-llm.streamlit.app
+
